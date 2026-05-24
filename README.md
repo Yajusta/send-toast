@@ -1,7 +1,12 @@
 # Send-Toast
 
-Send-Toast is a small command-line tool that displays Windows toast notifications. One call from any script or hook triggers a native Windows toast (with icon, hero image, sound, and urgency).  
-No daemon, no open port, no lock file.
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/Yajusta/send-toast/refs/heads/master/src/sendtoast/assets/send-toast.png" width="256"></td>
+    <td>Send-Toast is a small command-line tool that displays Windows toast notifications. One call from any script or hook triggers a native Windows toast (with icon, hero image, sound, and urgency). <br/><br/>No daemon, no open port, no lock file.</td>
+  </tr>
+</table>
+
 
 ```powershell
 send-toast --message "Build done" --type task_completed
@@ -34,6 +39,13 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 # Option 2: via pip
 pip install uv
+```
+
+Clone this repository: 
+
+```powershell
+git clone https://github.com/Yajusta/send-toast.git
+cd send-toast
 ```
 
 Then from the project directory:
@@ -71,7 +83,7 @@ uv run send-toast --version
 ```powershell
 send-toast --type task_completed
 send-toast --message "Hello!" --type info
-send-toast --message "Waiting for your input" --type needs_input --icon "needs_input.png" --sound "needs_input.wav" --urgency important
+send-toast --message "Waiting for your input" --type needs_input --icon "needs_input.png" --sound "needs_input.wav" --image "default.png" --urgency important
 ```
 
 ## Configuration
