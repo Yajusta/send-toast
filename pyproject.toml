@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "send-toast"
+version = "0.1.0"
+description = "Command-line tool that displays Windows toast notification"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Yajusta", email = "yajusta@noreply.github.com" }
+]
+license = { text = "MIT" }
+keywords = ["notification", "windows", "toast", "claude", "ai-agent", "hook"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+]
+
+# Runtime dependencies:
+# - windows-toasts  : native Windows 10/11 toasts
+# - PyYAML          : config file parsing
+# - playsound3      : MP3 playback (WAV uses winsound from stdlib)
+dependencies = [
+    "windows-toasts>=1.1.1; sys_platform == 'win32'",
+    "PyYAML>=6.0",
+    "playsound3>=3.3.0; sys_platform == 'win32'",
+]
+
+[project.scripts]
+send-toast = "sendtoast.cli:main"
+
+# -----------------------------------------------------------------------------
+# uv: dependency and venv management
+# -----------------------------------------------------------------------------
+# Useful commands:
+#   uv sync                 # install deps into .venv (from uv.lock)
+#   uv sync --group dev     # same + dev deps (pytest)
+#   uv lock                 # update uv.lock after changing deps
+#   uv run notif --version  # run the CLI from the uv-managed venv
+#   uv build                # build wheel + sdist
+# -----------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+]
+
+# -----------------------------------------------------------------------------
+# hatch: packaging
+# -----------------------------------------------------------------------------
+# With packages = ["src/sendtoast"], hatchling automatically includes all
+# non-Python package files (assets/, config.default.yaml).
+# Test files and bytecode are explicitly excluded.
+[tool.hatch.build.targets.wheel]
+packages = ["src/sendtoast"]
+
+[tool.hatch.build]
+exclude = [
+    "**/tests/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+]
+
+# -----------------------------------------------------------------------------
+# pytest
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

@@ -1,0 +1,5 @@
+app_name: "Minimal-App"
+types:
+  info:
+    urgency: standard
+    display_name: "Info"

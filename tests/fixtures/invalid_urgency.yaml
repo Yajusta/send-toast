@@ -1,0 +1,4 @@
+types:
+  bad:
+    urgency: loud
+    display_name: "Bad"

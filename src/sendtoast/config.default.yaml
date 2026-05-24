@@ -1,0 +1,78 @@
+# =============================================================================
+# Send-Toast - Default configuration
+# =============================================================================
+# This config maps notification "types" to an icon, an image, a sound,
+# and an urgency level.
+#
+# Config file selection (no merging — one file wins):
+#   1. --config <path>                          (CLI flag)
+#   2. %APPDATA%\SendToast\config.yaml          (user config — recommended)
+#   3. this file (bundled fallback)
+#
+# CLI flags (--icon, --sound, --urgency, ...) override individual fields
+# of the chosen file.
+#
+# Image/sound paths can be:
+#   - absolute (e.g. C:\Users\me\Pictures\my-logo.png)
+#   - relative — looked up first in %APPDATA%\SendToast\, then in the
+#     'assets' directory bundled with sendtoast (e.g. task_completed.png)
+# =============================================================================
+
+# Application name shown in the toast (appears in the Windows notification center)
+app_name: "Send-Toast"
+
+# -----------------------------------------------------------------------------
+# Audio behaviour
+# -----------------------------------------------------------------------------
+# Delay (in seconds) between starting the custom sound and displaying the toast.
+# A small value ensures SND_ASYNC has started before the toast occupies the
+# audio thread. Increase if the Windows sound plays over the custom one.
+sound_to_toast_delay: 0.1
+
+# When true, the built-in Windows toast sound is silenced for every notification.
+# Useful when custom sounds are configured: avoids double-sound (custom + Windows).
+disable_default_sound: true
+
+# Maximum duration (in seconds) a notification sound is allowed to play.
+# Playback is stopped past this cap, and Ctrl+C also interrupts it early.
+max_sound_duration: 60
+
+# -----------------------------------------------------------------------------
+# Notification types
+# -----------------------------------------------------------------------------
+# Each type has:
+#   - icon: small icon shown next to the app name (AppLogo position)
+#   - image: hero image displayed at the top of the toast (optional)
+#   - sound: WAV / MP3 file played on notification (leave empty for silence)
+#   - urgency: standard | important
+#       * standard  : normal toast (auto-dismiss)
+#       * important : stays visible until the user acts (needs_input, error)
+#   - display_name: text shown in the title
+types:
+  task_completed:
+    icon: task_completed.png
+    image:
+    sound: task_completed.wav
+    urgency: standard
+    display_name: "Task Completed"
+
+  needs_input:
+    icon: needs_input.png
+    image: default.png
+    sound: needs_input.wav
+    urgency: important
+    display_name: "Waiting for Input"
+
+  error:
+    icon: error.png
+    image:
+    sound: error.wav
+    urgency: standard
+    display_name: "Error"
+
+  info:
+    icon: info.png
+    image:
+    sound: info.wav
+    urgency: standard
+    display_name: "Info"

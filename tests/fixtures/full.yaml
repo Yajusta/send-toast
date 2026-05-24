@@ -1,0 +1,29 @@
+app_name: "Full-App"
+sound_to_toast_delay: 0.2
+disable_default_sound: true
+types:
+  task_completed:
+    icon: task_completed.png
+    image:
+    sound: task_completed.wav
+    urgency: standard
+    display_name: "Task Completed"
+
+  needs_input:
+    icon: needs_input.png
+    image: default.png
+    sound: needs_input.wav
+    urgency: IMPORTANT
+    display_name: "Waiting for Input"
+
+  error:
+    icon: error.png
+    sound: error.wav
+    urgency: important
+    display_name: "Error"
+
+  info:
+    icon: info.png
+    sound:
+    urgency: standard
+    display_name: "Info"
